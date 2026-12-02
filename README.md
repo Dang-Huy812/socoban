@@ -34,12 +34,18 @@ source/task1/
 │       ├── base.py          # Shared BaseCompetitiveAgent, deadlock & distance helpers
 │       ├── agent1.py        # Agent 1
 │       └── agent2.py        # Agent 2
-├── gui/                     # Pygame GUI package
-│   ├── app.py               # SokobanApp main loop & mode switching
-│   ├── renderer.py          # Board & HUD renderer
-│   ├── theme.py             # Colors, tile size, window dimensions
+├── gui/                     # Multi-screen pygame GUI package (resizable)
+│   ├── app.py               # SokobanApp main loop & window resize handling
+│   ├── screen_manager.py    # Stack-based ScreenManager (supports modal overlays)
+│   ├── widgets.py           # Button & keyboard-navigable ButtonGroup
+│   ├── renderer.py          # Auto-scaling procedural renderer (walls, boxes, facing)
+│   ├── theme.py             # Grayscale-friendly light theme & font cache
 │   └── screens/
-│       ├── single_player.py # Single-agent solver & playback screen
+│       ├── main_menu.py     # Main Menu (Play, Versus, How to play, Quit)
+│       ├── level_select.py  # Auto-scanned maps/, preview, UCS/A*/Manual selection
+│       ├── how_to_play.py   # Controls & board legend
+│       ├── single_player.py # AI playback, Manual Play, Solving/Solved overlays
+│       ├── pause_menu.py    # Modal Pause overlay
 │       └── competitive.py   # 2-agent competitive match screen
 └── experiments/
     └── benchmark.py         # Benchmark, deadlock pruning comparison, admissibility checks
@@ -92,14 +98,18 @@ This runs:
 
 ## Keybindings
 
-| Key | Mode | Action |
+| Key | Screen / Mode | Action |
 | :--- | :--- | :--- |
-| `1` | Single-Agent | Switch algorithm to **UCS** |
-| `2` | Single-Agent | Switch algorithm to **A\*** |
-| `Space` | Single-Agent | Pause / Resume autoplay |
-| `Right Arrow` | Single-Agent | Step forward 1 action |
-| `Left Arrow` | Single-Agent | Step backward 1 action |
-| `Right Arrow` | Competitive | Advance 1 competitive turn |
-| `0`–`9`, `Enter` | Competitive | Set max steps `n` (when at step 0) and apply |
-| `R` | Competitive | Reset competitive match |
-| `M` | Both | Switch between Single-Agent and Competitive modes |
+| `Up` / `Down`, `Enter` | Menus | Navigate buttons and select |
+| `1` / `2` or `Left` / `Right` | Level Select | Select **UCS** or **A\*** |
+| `Enter` / `M` | Level Select | Start **AI Solver** / Start **Manual Play** |
+| `Space` | Play (AI) | Pause / Resume autoplay |
+| `Right` / `Left` | Play (AI) | Step forward / backward 1 action |
+| `Up` / `Down` | Play (AI) | Increase / decrease playback speed |
+| `Arrow Keys` / `WASD` | Play (Manual) | Move agent and push boxes |
+| `Z` | Play (Manual) | Undo last move |
+| `R` | Play / Competitive | Restart / Reset level |
+| `M` | Play | Toggle between AI Solver and Manual Play |
+| `Esc` / `P` | Play / Competitive | Open **Pause Menu** (or cancel solving) |
+| `Right` | Competitive | Advance 1 competitive turn |
+| `0`–`9`, `Enter` | Competitive | Set max steps `n` (at step 0) and apply |
