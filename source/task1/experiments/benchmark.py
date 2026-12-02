@@ -18,8 +18,13 @@ MAPS_DIR = PROJECT_ROOT / "maps"
 def _default_maps():
     return [
         MAPS_DIR / "easy_map.txt",
-        MAPS_DIR / "heuristic_map.txt",
         MAPS_DIR / "example_map.txt",
+        MAPS_DIR / "heuristic_map.txt",
+        MAPS_DIR / "level3_detour.txt",
+        MAPS_DIR / "level4_corridor.txt",
+        MAPS_DIR / "level5_two_rooms.txt",
+        MAPS_DIR / "level7_warehouse.txt",
+        MAPS_DIR / "level8_challenge.txt",
     ]
 
 

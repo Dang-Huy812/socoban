@@ -1,0 +1,12 @@
+test,phase,outcome,duration_s
+tests/test_competitive_rules.py::test_two_agents_push_two_boxes_to_same_destination,call,PASSED,0.00018
+tests/test_competitive_rules.py::test_push_box_into_opponent_standing_square_is_canceled,call,PASSED,0.000127
+tests/test_competitive_rules.py::test_agents_cannot_swap_positions,call,PASSED,0.00012
+tests/test_competitive_rules.py::test_two_agents_push_same_box_is_canceled,call,PASSED,9.5e-05
+tests/test_competitive_rules.py::test_push_opponent_box_off_target_and_reclaim_ownership,call,PASSED,0.000157
+tests/test_competitive_rules.py::test_agent_loader_valid_and_invalid,call,PASSED,0.010821
+tests/test_competitive_rules.py::test_concurrent_match_handles_1500ms_slow_agent_without_hanging,call,PASSED,1.011701
+tests/test_competitive_rules.py::test_diagnosed_contention_breaks_ping_pong_and_scores,call,PASSED,0.170068
+tests/test_experiments.py::test_plot_benchmarks_creates_pngs,call,PASSED,1.239158
+tests/test_experiments.py::test_verify_map_exhaustive_on_easy_map,call,PASSED,0.001534
+tests/test_experiments.py::test_verify_map_sampled_mode,call,PASSED,0.006271
