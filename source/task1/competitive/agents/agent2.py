@@ -190,7 +190,9 @@ class Agent2(Agent):
                 if nxt not in self._recent_positions:
                     return action
         for action in ("East", "West", "South", "North"):
-            if self._is_step_valid(action, state):
+            dx, dy = MOVES[action]
+            nxt = (state.agent_pos[0] + dx, state.agent_pos[1] + dy)
+            if nxt not in state.walls and nxt not in state.boxes and nxt != state.other_agent_pos:
                 return action
         return "Stay"
 

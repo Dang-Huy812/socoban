@@ -6,4 +6,5 @@ __pycache__/
 venv/
 .DS_Store
 .pytest_cache/
-*.csv
+benchmark_results.csv
+deadlock_comparison.csv

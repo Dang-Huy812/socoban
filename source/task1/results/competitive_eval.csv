@@ -1,0 +1,6 @@
+phase,map,p1,p2,steps,p1_score,p2_score,total_score,last_score_step,p1_stays,p2_stays,p1_avg_ms,p2_avg_ms,p1_max_ms,p2_max_ms,p1_timeouts,p2_timeouts
+before,competitive_map.txt,Agent1 (Old BFS),Agent2 (Old BFS),300,2,2,4,9,0,0,3.77,2.42,15.63,8.04,0,0
+after,competitive_map.txt,Agent1 (A* Push),Agent2 (GBFS Value),300,6,1,7,294,0,0,1.44,0.29,60.12,39.14,0,0
+after_swapped,competitive_map.txt,Agent2 (GBFS Value),Agent1 (A* Push),300,7,0,7,297,0,0,0.27,0.67,20.43,31.91,0,0
+after,competitive_small.txt,Agent1 (A* Push),Agent2 (GBFS Value),100,1,1,2,5,0,0,0.07,0.07,0.42,0.3,0,0
+after_swapped,competitive_small.txt,Agent2 (GBFS Value),Agent1 (A* Push),100,1,1,2,5,0,0,0.06,0.07,0.33,0.39,0,0
