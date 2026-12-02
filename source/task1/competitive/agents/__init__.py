@@ -5,7 +5,9 @@ from competitive.agents.agent2 import Agent2
 from competitive.agents.base import (
     Agent,
     AgentObservation,
-    BaseCompetitiveAgent,
+    PushDistanceTable,
+    bfs_walk_distances,
+    is_corner_deadlock,
     is_deadlock,
     manhattan,
 )
@@ -15,7 +17,9 @@ __all__ = [
     "Agent1",
     "Agent2",
     "AgentObservation",
-    "BaseCompetitiveAgent",
+    "PushDistanceTable",
+    "bfs_walk_distances",
+    "is_corner_deadlock",
     "is_deadlock",
     "manhattan",
 ]
