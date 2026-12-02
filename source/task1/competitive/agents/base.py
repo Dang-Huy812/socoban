@@ -1,9 +1,25 @@
-"""Shared base logic for competitive Sokoban agents."""
+"""Standardized agent interface and shared competitive agent base class."""
 
 import time
 from collections import deque
+from dataclasses import dataclass
 
 from sokoban.directions import MOVES
+
+
+@dataclass(frozen=True)
+class AgentObservation:
+    """Full turn observation passed to a competitive agent."""
+
+    player_id: int
+    agent_pos: tuple
+    other_agent_pos: tuple
+    boxes: frozenset
+    targets: frozenset
+    walls: frozenset
+    box_owners: dict
+    steps_remaining: int
+    deadline: float
 
 
 def is_deadlock(box_pos, targets, walls):
@@ -24,10 +40,28 @@ def manhattan(p1, p2):
     return abs(p1[0] - p2[0]) + abs(p1[1] - p2[1])
 
 
-class BaseCompetitiveAgent:
+class Agent:
+    """Base class for all 2-agent competitive Sokoban agents."""
+
+    name = "Agent"
+
+    def __init__(self, player_id=1):
+        self.player_id = player_id
+
+    def reset(self):
+        """Reset any per-match internal state before a new match starts."""
+        pass
+
+    def act(self, state: AgentObservation) -> str:
+        """Return one action in {'North', 'East', 'South', 'West', 'Stay'}."""
+        raise NotImplementedError("Subclasses must implement act(state)")
+
+
+class BaseCompetitiveAgent(Agent):
     """Bounded BFS + heuristic fallback agent for 2-player Sokoban."""
 
-    def __init__(self, move_order, focus_far_box=False):
+    def __init__(self, player_id=1, move_order=("North", "South", "East", "West"), focus_far_box=False):
+        super().__init__(player_id=player_id)
         self.move_order = tuple(move_order)
         self.focus_far_box = focus_far_box
         self.position_history = []
@@ -88,12 +122,14 @@ class BaseCompetitiveAgent:
             node = parent[node][0]
         return parent[node][1]
 
-    def choose_action(
-        self, agent_pos, other_agent_pos, boxes, targets, walls, time_limit=0.90
-    ):
-        """Select a valid move within the time budget (capped under 1000 ms)."""
-        start_time = time.perf_counter()
-        deadline = start_time + min(max(time_limit, 0.0), 0.90)
+    def act(self, state: AgentObservation) -> str:
+        """Select a valid move before state.deadline."""
+        agent_pos = state.agent_pos
+        other_agent_pos = state.other_agent_pos
+        boxes = state.boxes
+        targets = state.targets
+        walls = state.walls
+        deadline = min(state.deadline, time.perf_counter() + 0.90)
         ordered_moves = self._ordered_moves()
 
         bfs_action = self._bfs_scoring_move(

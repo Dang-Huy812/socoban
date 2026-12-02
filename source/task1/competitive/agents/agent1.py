@@ -6,19 +6,16 @@ from competitive.agents.base import BaseCompetitiveAgent
 class Agent1(BaseCompetitiveAgent):
     """Prioritizes nearest unplaced box with North-South-East-West order."""
 
-    def __init__(self):
+    name = "Agent1 (Nearest)"
+
+    def __init__(self, player_id=1):
         super().__init__(
+            player_id=player_id,
             move_order=("North", "South", "East", "West"),
             focus_far_box=False,
         )
 
 
-_default_agent = Agent1()
-position_history = _default_agent.position_history
-
-
-def get_action(agent_pos, other_agent_pos, boxes, targets, walls, time_limit=0.90):
-    """Module-level entry point compatible with competitive match runners."""
-    return _default_agent.choose_action(
-        agent_pos, other_agent_pos, boxes, targets, walls, time_limit=time_limit
-    )
+def create_agent(player_id=1):
+    """Factory entry point for the competitive match loader."""
+    return Agent1(player_id=player_id)
