@@ -27,10 +27,9 @@ class MainMenuScreen(Screen):
         self.manager.push(LevelSelectScreen(self.manager))
 
     def _open_competitive(self):
-        from gui.screens.competitive import CompetitiveScreen
+        from gui.screens.versus_setup import VersusSetupScreen
 
-        map_path = self.manager.project_root / "maps" / "competitive_map.txt"
-        self.manager.push(CompetitiveScreen(self.manager, map_path))
+        self.manager.push(VersusSetupScreen(self.manager))
 
     def _open_how_to_play(self):
         from gui.screens.how_to_play import HowToPlayScreen

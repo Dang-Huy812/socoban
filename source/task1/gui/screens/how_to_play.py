@@ -55,10 +55,12 @@ class HowToPlayScreen(Screen):
                 ],
             ),
             (
-                "2-Agent Competitive Mode",
+                "2-Agent Competitive Mode & Box Ownership Rules",
                 [
-                    "Two independent agents compete simultaneously (1000 ms turn limit).",
-                    "Right Arrow: Next turn   |   0-9 + Enter: Set step limit   |   R: Reset",
+                    "Both agents act simultaneously (1000 ms turn limit). Over-limit or invalid moves = Stay.",
+                    "Box Ownership: Pushing a box claims ownership for that agent. Pushing an opponent's",
+                    "box off a target transfers ownership to you. Score = owned boxes on targets.",
+                    "Space: Pause/Resume  |  Left/Right: Step  |  Up/Down: Speed  |  R: Restart",
                 ],
             ),
             (

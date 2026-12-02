@@ -66,17 +66,25 @@ class Renderer:
         if radius >= 5:
             pygame.draw.circle(surface, COLORS["target_ring"], center, radius, width=2)
 
-    def _draw_box_tile(self, surface, rect, on_target, owner=None):
+    def _draw_box_tile(self, surface, rect, on_target, owner=None, competitive=False):
         pad = max(2, rect.width // 10)
         box_rect = rect.inflate(-2 * pad, -2 * pad)
         if box_rect.width <= 0 or box_rect.height <= 0:
             return
-        if owner == 1:
-            fill = COLORS["box_agent1"]
-            border = COLORS["agent1_border"]
-        elif owner == 2:
-            fill = COLORS["box_agent2"]
-            border = COLORS["agent2_border"]
+        if competitive:
+            if on_target:
+                if owner == 1:
+                    fill = COLORS["box_agent1"]
+                    border = COLORS["agent1_border"]
+                elif owner == 2:
+                    fill = COLORS["box_agent2"]
+                    border = COLORS["agent2_border"]
+                else:
+                    fill = COLORS["box_on_target"]
+                    border = COLORS["box_on_target_border"]
+            else:
+                fill = COLORS["box_normal"]
+                border = COLORS["box_normal_border"]
         elif on_target:
             fill = COLORS["box_on_target"]
             border = COLORS["box_on_target_border"]
@@ -90,15 +98,21 @@ class Renderer:
             inner = box_rect.inflate(-max(4, box_rect.width // 3), -max(4, box_rect.height // 3))
             if inner.width > 2 and inner.height > 2:
                 pygame.draw.rect(surface, border, inner, width=1)
-            if on_target and owner is None:
+            if on_target:
                 cx, cy = box_rect.center
                 r = max(2, box_rect.width // 6)
                 pygame.draw.circle(surface, (255, 255, 255), (cx, cy), r)
 
-    def _draw_agent(self, surface, center, tile_size, fill, border, direction="South"):
+    def _draw_agent(self, surface, center, tile_size, fill, border, direction="South", label=None):
         radius = max(4, int(tile_size * 0.36))
         pygame.draw.circle(surface, fill, center, radius)
         pygame.draw.circle(surface, border, center, radius, width=2)
+
+        if label is not None and radius >= 7:
+            font = self.fonts.get(max(14, int(radius * 1.35)))
+            txt = font.render(str(label), True, (255, 255, 255))
+            surface.blit(txt, txt.get_rect(center=center))
+            return
 
         dx, dy = _DIRECTION_OFFSETS.get(direction, (0, 1))
         if radius >= 8:
@@ -152,10 +166,17 @@ class Renderer:
             )
             self._draw_target_tile(surface, center, tile_size)
 
+        competitive_mode = box_owners is not None
         for bx, by in boxes:
             rect = pygame.Rect(ox + bx * tile_size, oy + by * tile_size, tile_size, tile_size)
             owner = box_owners.get((bx, by)) if box_owners else None
-            self._draw_box_tile(surface, rect, on_target=(bx, by) in targets, owner=owner)
+            self._draw_box_tile(
+                surface,
+                rect,
+                on_target=(bx, by) in targets,
+                owner=owner,
+                competitive=competitive_mode,
+            )
 
         if agent1 is not None:
             center = (
@@ -169,6 +190,7 @@ class Renderer:
                 COLORS["agent1"],
                 COLORS["agent1_border"],
                 direction=agent1_dir,
+                label="1" if competitive_mode else None,
             )
 
         if agent2 is not None:
@@ -183,6 +205,7 @@ class Renderer:
                 COLORS["agent2"],
                 COLORS["agent2_border"],
                 direction=agent2_dir,
+                label="2" if competitive_mode else None,
             )
 
     def draw_dim_overlay(self, surface):

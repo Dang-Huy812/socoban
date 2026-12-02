@@ -6,6 +6,7 @@ from gui.screens.level_select import LevelSelectScreen
 from gui.screens.main_menu import MainMenuScreen
 from gui.screens.pause_menu import PauseMenuScreen
 from gui.screens.single_player import SinglePlayerScreen
+from gui.screens.versus_setup import VersusSetupScreen
 
 __all__ = [
     "CompetitiveScreen",
@@ -14,4 +15,5 @@ __all__ = [
     "MainMenuScreen",
     "PauseMenuScreen",
     "SinglePlayerScreen",
+    "VersusSetupScreen",
 ]
