@@ -109,26 +109,46 @@ def test_agent_loader_valid_and_invalid(tmp_path):
 
 class _SlowAgent(Agent):
     def act(self, state):
-        time.sleep(0.25)
+        time.sleep(1.5)
         return "East"
 
 
-class _FastStayAgent(Agent):
+class _FastMoveAgent(Agent):
     def act(self, state):
-        return "Stay"
+        return "West"
 
 
-def test_concurrent_match_handles_timeout_without_hanging():
+def test_concurrent_match_handles_1500ms_slow_agent_without_hanging():
     map_path = Path(__file__).resolve().parent.parent / "maps" / "competitive_map.txt"
     cmap = CompetitiveMap(map_path)
     match = CompetitiveMatch(
-        cmap, _SlowAgent(1), _FastStayAgent(2), n_steps=2, time_limit=0.06
+        cmap, _SlowAgent(1), _FastMoveAgent(2), n_steps=2, time_limit=1.0
     )
     t0 = time.perf_counter()
     match.step()
     elapsed = time.perf_counter() - t0
     frame = match.get_frame(1)
-    assert elapsed < 0.20
+    assert elapsed < 1.25
     assert frame.act1 == "Stay"
     assert frame.a1_timeouts == 1
     assert frame.a2_timeouts == 0
+    assert frame.act2 == "West"
+    assert frame.a2_pos != cmap.agent2_start
+
+
+def test_diagnosed_contention_breaks_ping_pong_and_scores():
+    map_path = Path(__file__).resolve().parent.parent / "maps" / "competitive_map.txt"
+    cmap = CompetitiveMap(map_path)
+    a1_path = Path(__file__).resolve().parent.parent / "competitive" / "agents" / "agent1.py"
+    a2_path = Path(__file__).resolve().parent.parent / "competitive" / "agents" / "agent2.py"
+
+    a1 = load_agent_from_file(a1_path, player_id=1)
+    a2 = load_agent_from_file(a2_path, player_id=2)
+    match = CompetitiveMatch(cmap, a1, a2, n_steps=120, time_limit=1.0)
+    for _ in range(120):
+        match.step()
+    final = match.get_frame(120)
+    assert final.a1_timeouts == 0
+    assert final.a2_timeouts == 0
+    assert (final.a1_score + final.a2_score) >= 5
+
