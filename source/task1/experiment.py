@@ -22,8 +22,9 @@ def _measure(search, game_map):
 
 
 def benchmark(map_paths=None, repeats=3, csv_path=None):
-    map_paths = map_paths or [ROOT / "easy_map.txt", ROOT / "heuristic_map.txt",
-                              ROOT / "example_map.txt"]
+    map_paths = map_paths or [ROOT / "maps" / "easy_map.txt",
+                              ROOT / "maps" / "heuristic_map.txt",
+                              ROOT / "maps" / "example_map.txt"]
     rows = []
     for path in map_paths:
         game_map = GameMap(path)
@@ -52,8 +53,9 @@ def benchmark(map_paths=None, repeats=3, csv_path=None):
 
 
 def compare_deadlock_pruning(map_paths=None):
-    map_paths = map_paths or [ROOT / "easy_map.txt", ROOT / "heuristic_map.txt",
-                              ROOT / "example_map.txt"]
+    map_paths = map_paths or [ROOT / "maps" / "easy_map.txt",
+                              ROOT / "maps" / "heuristic_map.txt",
+                              ROOT / "maps" / "example_map.txt"]
     rows = []
     for path in map_paths:
         game_map = GameMap(path)
@@ -75,7 +77,7 @@ def compare_deadlock_pruning(map_paths=None):
 
 
 def heuristic_checks(game_map=None, max_states=1000):
-    game_map = game_map or GameMap(ROOT / "heuristic_map.txt")
+    game_map = game_map or GameMap(ROOT / "maps" / "heuristic_map.txt")
     heuristic = PushHeuristic(game_map)
     start = game_map.get_initial_state()
     queue = deque([start])

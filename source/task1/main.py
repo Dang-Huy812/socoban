@@ -41,7 +41,7 @@ class SokobanGUI:
 
     def load_single_mode(self):
         self.mode = "SINGLE"
-        self.game_map = GameMap(ROOT / "example_map.txt")
+        self.game_map = GameMap(ROOT / "maps" / "example_map.txt")
         self.current_state = self.game_map.get_initial_state()
         self.search_generation += 1
         generation = self.search_generation
@@ -94,7 +94,7 @@ class SokobanGUI:
         self.a2_score = 0
         
         # Đọc map competitive
-        with (ROOT / "competitive_map.txt").open("r", encoding="utf-8") as f:
+        with (ROOT / "maps" / "competitive_map.txt").open("r", encoding="utf-8") as f:
             lines = [l.rstrip('\r\n') for l in f.readlines()]
         for y, line in enumerate(lines):
             for x, char in enumerate(line):
@@ -103,6 +103,8 @@ class SokobanGUI:
                 elif char == '2': self.a2_pos = (x, y)
                 elif char == 'B': self.boxes.add((x, y))
                 elif char == 'D': self.targets.add((x, y))
+                elif char != ' ':
+                    raise ValueError(f"Invalid map character {char!r} at line {y + 1}, column {x + 1}")
                 
         self.boxes_owner = {b: None for b in self.boxes}
 

@@ -33,6 +33,8 @@ class GameMap:
                 if char == '%':
                     self.walls.add((x, y))
                 elif char == 'A':
+                    if self.initial_agent is not None:
+                        raise ValueError(f"Duplicate agent 'A' at line {y + 1}, column {x + 1} in {filepath}")
                     self.initial_agent = (x, y)
                 elif char == 'B':
                     self.initial_boxes.add((x, y))
@@ -41,6 +43,12 @@ class GameMap:
                 elif char == 'C':
                     self.initial_boxes.add((x, y))
                     self.targets.add((x, y))
+                elif char != ' ':
+                    raise ValueError(
+                        f"Invalid map character {char!r} at line {y + 1}, column {x + 1} in {filepath}"
+                    )
+        if self.initial_agent is None:
+            raise ValueError(f"Map {filepath} is missing initial agent 'A'")
         # Treat coordinates outside the declared map rectangle as walls so
         # search spaces stay finite even when an input omits a border row.
         for x in range(-1, self.width + 1):
